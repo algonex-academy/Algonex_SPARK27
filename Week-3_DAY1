@@ -1,26 +1,26 @@
 # 𝐀𝐋𝐆𝐎𝐍𝐄𝐗 𝐒𝐏𝐀𝐑𝐊 𝟐𝟎𝟐𝟕
 ## ᴡᴇᴇᴋ 3 | ᴅᴀʏ 1 — ᴄᴏɴᴅɪᴛɪᴏɴᴀʟ ꜱᴛᴀᴛᴇᴍᴇɴᴛꜱ & ʙᴏᴏʟᴇᴀɴ ʟᴏɢɪᴄ
 
-> **Python Fundamentals & Programming Logic**  
+> **𝑷𝒚𝒕𝒉𝒐𝒏 𝑭𝒖𝒏𝒅𝒂𝒎𝒆𝒏𝒕𝒂𝒍𝒔 & 𝑷𝒓𝒐𝒈𝒓𝒂𝒎𝒎𝒊𝒏𝒈 𝑳𝒐𝒈𝒊𝒄**  
 > Learn how software makes decisions. Think like an engineer, not just a person writing Python syntax.
 
-## 1. About This Lesson
+## 𝟏. 𝑨𝒃𝒐𝒖𝒕 𝑻𝒉𝒊𝒔 𝑳𝒆𝒔𝒔𝒐𝒏
 Conditional statements are the decision-making system of a software application
 They allow a program to evaluate conditions and execute different actions depending on whether those conditions are `True` or `False`
 Without conditional logic, applications cannot properly validate users, determine eligibility, authorize payments, route requests, or automate business workflows
 
-### Real-world software examples
- Application / System | Decision made by the software 
- Instagram Login | Is the entered password valid? 
- Swiggy Delivery | Is the restaurant accepting orders and is delivery available? 
- Netflix Recommendations | Does the content match the user's preferences? 
- Internship Portal | Does the candidate meet the eligibility criteria? 
- Payment Gateway | Is the payment verified before confirming the order? 
- AI Assistant | Does the request satisfy the system's rules and restrictions? 
+### 𝑹𝒆𝒂𝒍-𝒘𝒐𝒓𝒍𝒅 𝒔𝒐𝒇𝒕𝒘𝒂𝒓𝒆 𝒆𝒙𝒂𝒎𝒑𝒍𝒆𝒔
+ ᴀᴘᴘʟɪᴄᴀᴛɪᴏɴ / ꜱʏꜱᴛᴇᴍ | Decision made by the software 
+ ɪɴꜱᴛᴀɢʀᴀᴍ ʟᴏɢɪɴ | Is the entered password valid? 
+ ꜱᴡɪɢɢʏ ᴅᴇʟɪᴠᴇʀʏ | Is the restaurant accepting orders and is delivery available? 
+ ɴᴇᴛꜰʟɪx ʀᴇᴄᴏᴍᴍᴇɴᴅᴀᴛɪᴏɴꜱ | Does the content match the user's preferences? 
+ ɪɴᴛᴇʀɴꜱʜɪᴘ ᴘᴏʀᴛᴀʟ | Does the candidate meet the eligibility criteria? 
+ ᴘᴀʏᴍᴇɴᴛ ɢᴀᴛᴇᴡᴀʏ | Is the payment verified before confirming the order? 
+ ᴀɪ ᴀꜱꜱɪꜱᴛᴀɴᴛ | Does the request satisfy the system's rules and restrictions? 
 
-**Think about it:** Every intelligent application contains decision rules. Your responsibility as a developer is to understand those rules and implement them correctly.
+**𝐓𝐡𝐢𝐧𝐤 𝐚𝐛𝐨𝐮𝐭 𝐢𝐭:** Every intelligent application contains decision rules. Your responsibility as a developer is to understand those rules and implement them correctly.
 
-## 2. Learning Objectives
+## 𝟐. 𝐋𝐞𝐚𝐫𝐧𝐢𝐧𝐠 𝐎𝐛𝐣𝐞𝐜𝐭𝐢𝐯𝐞𝐬
 By the end of this lesson, you should be able to:
 - Understand Boolean values: `True` and `False`
 - Use comparison operators to evaluate conditions
@@ -33,11 +33,11 @@ By the end of this lesson, you should be able to:
 - Translate a business requirement into Python decision logic
 - Test normal, boundary, invalid, and exceptional inputs
 
-## 3. How a Software Decision Works
+## 𝟑. 𝐇𝐨𝐰 𝐚 𝐒𝐨𝐟𝐭𝐰𝐚𝐫𝐞 𝐃𝐞𝐜𝐢𝐬𝐢𝐨𝐧 𝐖𝐨𝐫𝐤𝐬
 Every conditional decision follows a basic process:
-**INPUT → CONDITION CHECK → TRUE / FALSE → ACTION**
+**𝑰𝑵𝑷𝑼𝑻 → 𝑪𝑶𝑵𝑫𝑰𝑻𝑰𝑶𝑵 𝑪𝑯𝑬𝑪𝑲 → 𝑻𝑹𝑼𝑬 / 𝑭𝑨𝑳𝑺𝑬 → 𝑨𝑪𝑻𝑰𝑶𝑵**
 
-Example: Internship eligibility
+𝐄𝐱𝐚𝐦𝐩𝐥𝐞: Internship eligibility
 cgpa = 7.8
 if cgpa >= 7.0:
     print("Eligible for Internship")
@@ -47,7 +47,7 @@ else:
 The program evaluates `cgpa >= 7.0`
 Since the condition is `True`, the first block executes
 
-## 4. Boolean Values and Comparison Operators
+## 𝟒. 𝐁𝐨𝐨𝐥𝐞𝐚𝐧 𝐕𝐚𝐥𝐮𝐞𝐬 𝐚𝐧𝐝 𝐂𝐨𝐦𝐩𝐚𝐫𝐢𝐬𝐨𝐧 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬
 A Boolean value represents one of two possible results:
 True
 False
@@ -63,7 +63,6 @@ Operator  Meaning      Example
 
 Example:
 age = 20
-
 print(age >= 18)  # True
 print(age < 18)   # False
 print(age == 20)  # True
@@ -132,7 +131,7 @@ Cleaner:
 if is_eligible:
     print("Eligible")
 
-**Rule:** When a variable already contains a Boolean value, use it directly
+**𝐑𝐮𝐥𝐞:** When a variable already contains a Boolean value, use it directly
 
 ## 𝟕. 𝐈𝐅-𝐄𝐋𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
 Real applications often require more than two possible outcomes
@@ -140,7 +139,7 @@ Real applications often require more than two possible outcomes
 
 **𝐆𝐨𝐥𝐝𝐞𝐧 𝐑𝐮𝐥𝐞:** Python executes the first matching condition and skips the remaining `elif` and `else` blocks
 
-### Syntax
+### 𝐒𝐲𝐧𝐭𝐚𝐱
 if condition_1:
     statement_1
 
@@ -153,7 +152,7 @@ elif condition_3:
 else:
     default_statement
 
-### 𝐶𝑜𝑟𝑝𝑜𝑟𝑎𝑡𝑒 𝐸𝑥𝑎𝑚𝑝𝑙𝑒: Student Performance Classification
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: Student Performance Classification
 marks = 82
 if marks >= 90:
     print("Excellent")
@@ -202,7 +201,7 @@ Logical operators combine or reverse Boolean conditions
 False | True | False |
 False | False | False |
 
-Corporate example: Examination eligibility
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: 𝐄𝐱𝐚𝐦𝐢𝐧𝐚𝐭𝐢𝐨𝐧 𝐞𝐥𝐢𝐠𝐢𝐛𝐢𝐥𝐢𝐭𝐲
 cgpa = 7.8
 attendance = 82
 backlogs = 0
@@ -213,15 +212,15 @@ if cgpa >= 7.0 and attendance >= 75 and backlogs == 0 and hall_ticket:
 else:
     print("Eligibility Criteria Not Met")
     
-### B. OR- At least one condition must be `True`
+### 𝐁. 𝐎𝐑- At least one condition must be `True`
 
- A      B     A or B 
+ 𝐀      𝐁     𝐀 𝐨𝐫 𝐁 
  True | True | True 
  True | False | True 
  False | True | True 
  False | False | False 
 
-Corporate example: Candidate profile screening
+𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐞𝐱𝐚𝐦𝐩𝐥𝐞: Candidate profile screening
 projects = 5
 internships = 1
 
@@ -230,7 +229,7 @@ if projects >= 5 or internships >= 3:
 else:
     print("Build More Practical Experience")
 
-### C. NOT - `not` reverses a Boolean value.
+### 𝐂. 𝐍𝐎𝐓 - `not` reverses a Boolean value.
 is_blocked = False
 if not is_blocked:
     print("Account Access Allowed")
@@ -238,13 +237,13 @@ else:
     print("Account Blocked")
 ```
 
-### Important: Short-Circuit Evaluation
+### 𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭: Short-Circuit Evaluation
 Python evaluates logical expressions efficiently
 
 - With `and`, if the left condition is `False`, Python does not need to evaluate the right side.
 - With `or`, if the left condition is `True`, Python does not need to evaluate the right side.
 
-### Common OR Mistake
+### 𝐂𝐨𝐦𝐦𝐨𝐧 𝐎𝐑 𝐌𝐢𝐬𝐭𝐚𝐤𝐞
 Incorrect:
 skill = "Python"
 if skill == "Python" or "SQL":
@@ -258,24 +257,24 @@ Cleaner:
 if skill in {"Python", "SQL"}:
     print("Skill Matched")
 
-**Remember:** Every comparison in a logical expression must be written explicitly unless you are using a valid membership check
+**𝐑𝐞𝐦𝐞𝐦𝐛𝐞𝐫:** Every comparison in a logical expression must be written explicitly unless you are using a valid membership check
 
-### Important: Operator Precedence
+### 𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭: 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫 𝐏𝐫𝐞𝐜𝐞𝐝𝐞𝐧𝐜𝐞
 `and` is evaluated before `or`
 Avoid ambiguous business rules. Use parentheses to make the intended logic clear
 
 if (attendance >= 75 and backlogs == 0) or special_permission:
     print("Eligible for Review")
 
--> Never assume a complex eligibility rule is correct without testing it against real cases
+-> 𝑁𝑒𝑣𝑒𝑟 𝑎𝑠𝑠𝑢𝑚𝑒 𝑎 𝑐𝑜𝑚𝑝𝑙𝑒𝑥 𝑒𝑙𝑖𝑔𝑖𝑏𝑖𝑙𝑖𝑡𝑦 𝑟𝑢𝑙𝑒 𝑖𝑠 𝑐𝑜𝑟𝑟𝑒𝑐𝑡 𝑤𝑖𝑡ℎ𝑜𝑢𝑡 𝑡𝑒𝑠𝑡𝑖𝑛𝑔 𝑖𝑡 𝑎𝑔𝑎𝑖𝑛𝑠𝑡 𝑟𝑒𝑎𝑙 𝑐𝑎𝑠𝑒𝑠
 
-## 9. IN and NOT IN — Membership Operators
+## 𝟗. 𝐈𝐍 𝐚𝐧𝐝 𝐍𝐎𝐓 𝐈𝐍 — 𝐌𝐞𝐦𝐛𝐞𝐫𝐬𝐡𝐢𝐩 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬
 Membership operators check whether a value exists inside a collection such as a list, tuple, set, dictionary, or string.
 
 value in collection
 value not in collection
 
-### Corporate Example: Required Skill Verification
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐑𝐞𝐪𝐮𝐢𝐫𝐞𝐝 𝐒𝐤𝐢𝐥𝐥 𝐕𝐞𝐫𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧
 skills = {"Python", "SQL", "Git"}
 required_skills = {"Python", "SQL"}
 
@@ -284,18 +283,18 @@ if required_skills.issubset(skills):
 else:
     print("Missing Required Skills")
 
-### More Examples
+### 𝐌𝐨𝐫𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞𝐬
 skills = ["Python", "SQL", "Excel"]
 print("Python" in skills)       # True
 print("Java" in skills)         # False
 print("Java" not in skills)     # True
 
-**Important:**
+**𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭:**
 - `in` checks dictionary keys, not values
 - Sets are useful for membership checks and removing duplicate values
 - Use `not in` when checking that an item is absent
 
-## 10. Ternary Conditional Expression - A ternary expression assigns one of two values based on a condition in a single line.
+## 𝟏𝟎. 𝐓𝐞𝐫𝐧𝐚𝐫𝐲 𝐂𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐄𝐱𝐩𝐫𝐞𝐬𝐬𝐢𝐨𝐧 - 𝐀 𝐭𝐞𝐫𝐧𝐚𝐫𝐲 𝐞𝐱𝐩𝐫𝐞𝐬𝐬𝐢𝐨𝐧 𝐚𝐬𝐬𝐢𝐠𝐧𝐬 𝐨𝐧𝐞 𝐨𝐟 𝐭𝐰𝐨 𝐯𝐚𝐥𝐮𝐞𝐬 𝐛𝐚𝐬𝐞𝐝 𝐨𝐧 𝐚 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧 𝐢𝐧 𝐚 𝐬𝐢𝐧𝐠𝐥𝐞 𝐥𝐢𝐧𝐞.
 
 ### Syntax
 result = value_if_true if condition else value_if_false
@@ -310,14 +309,14 @@ backlogs = 0
 result = "Clean Record" if backlogs == 0 else "Backlogs Present"
 print(result)
 
-**Mentor rule:** Use ternary expressions for simple assignments. When the logic becomes complex or requires multiple actions, use normal `if-elif-else` statements
+**𝐌𝐞𝐧𝐭𝐨𝐫 𝐫𝐮𝐥𝐞:** Use ternary expressions for simple assignments. When the logic becomes complex or requires multiple actions, use normal `if-elif-else` statements
 
 Avoid deeply nested ternary expressions because they reduce readability
 
-## 11. Nested IF Statements - A nested `if` is a conditional statement inside another conditional statement
+## 𝟏𝟏. 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭𝐬 - 𝐀 𝐧𝐞𝐬𝐭𝐞𝐝 `𝐢𝐟` 𝐢𝐬 𝐚 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭 𝐢𝐧𝐬𝐢𝐝𝐞 𝐚𝐧𝐨𝐭𝐡𝐞𝐫 𝐜𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐬𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
 Use it when a later decision should only be checked after an earlier condition succeeds.
 
-### Syntax
+### 𝐒𝐲𝐧𝐭𝐚𝐱
 if outer_condition:
     if inner_condition:
         statement
@@ -326,7 +325,7 @@ if outer_condition:
 else:
     statement
 
-### Corporate Example: Multi-Stage Internship Screening
+### 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐞 𝐄𝐱𝐚𝐦𝐩𝐥𝐞: 𝐌𝐮𝐥𝐭𝐢-𝐒𝐭𝐚𝐠𝐞 𝐈𝐧𝐭𝐞𝐫𝐧𝐬𝐡𝐢𝐩 𝐒𝐜𝐫𝐞𝐞𝐧𝐢𝐧𝐠
 cgpa = 7.8
 backlogs = 0
 skills = {"Python", "SQL"}
@@ -347,20 +346,20 @@ if cgpa >= 7.0:
 else:
     print("Rejected: CGPA Requirement Not Met")
 
-### When Should You Use Nested IF?
+### 𝐖𝐡𝐞𝐧 𝐒𝐡𝐨𝐮𝐥𝐝 𝐘𝐨𝐮 𝐔𝐬𝐞 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅?
 Use nested conditions when:
 - The next decision depends on the previous decision.
 - Each failed stage needs a different message.
 - You need to avoid performing later checks before earlier requirements pass.
 
-### Nested IF vs AND
+### 𝐍𝐞𝐬𝐭𝐞𝐝 𝐈𝐅 𝐯𝐬 𝐀𝐍𝐃
 For simple eligibility checks, prefer:
 if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
     print("Eligible")
 
 -> Do not create unnecessary nested blocks when one clear logical condition is sufficient.
 
-## 12. Indentation — Python's Structure
+## 𝟏𝟐. 𝐈𝐧𝐝𝐞𝐧𝐭𝐚𝐭𝐢𝐨𝐧 — 𝐏𝐲𝐭𝐡𝐨𝐧'𝐬 𝐒𝐭𝐫𝐮𝐜𝐭𝐮𝐫𝐞
 Python uses indentation to identify which statements belong to a conditional block.
 
 Correct:
@@ -374,11 +373,11 @@ print("Invalid Indentation")
 The second example raises an `IndentationError`
 **Professional coding rule:** Maintain consistent indentation. Use four spaces per indentation level.
 
-# 13. Visual Decision-Making Practice
+# 𝟏𝟑. 𝐕𝐢𝐬𝐮𝐚𝐥 𝐃𝐞𝐜𝐢𝐬𝐢𝐨𝐧-𝐌𝐚𝐤𝐢𝐧𝐠 𝐏𝐫𝐚𝐜𝐭𝐢𝐜𝐞
 ### Example: Online Order Checkout
 A simplified checkout process:
 
-Customer clicks Pay
+𝐂𝐮𝐬𝐭𝐨𝐦𝐞𝐫 𝐜𝐥𝐢𝐜𝐤𝐬 𝐏𝐚𝐲
         |
         v
 Is the item available?
@@ -396,7 +395,7 @@ Reject      Verify payment
 ```
 
 ### Example: Secure Application Login
-User enters credentials
+𝐔𝐬𝐞𝐫 𝐞𝐧𝐭𝐞𝐫𝐬 𝐜𝐫𝐞𝐝𝐞𝐧𝐭𝐢𝐚𝐥𝐬
           |
           v
 Is username valid?
