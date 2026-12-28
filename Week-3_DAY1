@@ -51,99 +51,67 @@ Since the condition is `True`, the first block executes
 A Boolean value represents one of two possible results:
 True
 False
-```
 
 Comparison operators help Python evaluate conditions
- Operator | Meaning | Example 
- `==` | Equal to | `10 == 10` |
- `!=` | Not equal to | `10 != 5` |
-| `>` | Greater than | `10 > 5` |
-| `<` | Less than | `5 < 10` |
-| `>=` | Greater than or equal to | `7 >= 7` |
-| `<=` | Less than or equal to | `5 <= 10` |
+Operator  Meaning      Example 
+ `==` | Equal to | `10 == 10` 
+ `!=` | Not equal to | `10 != 5` 
+ `>` | Greater than | `10 > 5` 
+ `<` | Less than | `5 < 10` 
+ `>=` | Greater than or equal to | `7 >= 7` 
+ `<=` | Less than or equal to | `5 <= 10` 
 
 Example:
-
-```python
 age = 20
 
 print(age >= 18)  # True
 print(age < 18)   # False
 print(age == 20)  # True
-```
 
-**Important:** A condition is an expression that evaluates to a Boolean result. Do not confuse `=` (assignment) with `==` (comparison).
+**𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭:** A condition is an expression that evaluates to a Boolean result. Do not confuse `=` (assignment) with `==` (comparison)
 
----
-
-## 5. IF Statement
-
-### Concept
-
-The `if` statement executes a block of code only when its condition evaluates to `True`.
-
-If the condition is `False`, Python skips that block.
+## 𝟓. 𝐈𝐅 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+The `if` statement executes a block of code only when its condition evaluates to `True`
+If the condition is `False`, Python skips that block
 
 ### Syntax
-
-```python
 if condition:
     statement
-```
 
 ### Corporate Example: Internship Age Verification
-
-```python
 age = 20
-
 if age >= 18:
     print("Eligible to Apply")
-```
 
-### Industry Applications
+### 𝑰𝒏𝒅𝒖𝒔𝒕𝒓𝒚 𝑨𝒑𝒑𝒍𝒊𝒄𝒂𝒕𝒊𝒐𝒏𝒔
+- Minimum age verification
+- Profile completion checks
+- Product availability checks
+- Input validation
+- Account status verification
 
-- Minimum age verification.
-- Profile completion checks.
-- Product availability checks.
-- Input validation.
-- Account status verification.
+**Mentor checkpoint:** What happens when the user's age is 16? Explain why the program does not print anything
 
-**Mentor checkpoint:** What happens when the user's age is 16? Explain why the program does not print anything.
+## 𝟔. 𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+`if-else` handles two possible outcomes
 
----
-
-## 6. IF-ELSE Statement
-
-### Concept
-
-`if-else` handles two possible outcomes.
-
-- `if` executes when the condition is `True`.
-- `else` executes when the condition is `False`.
+- `if` executes when the condition is `True`
+- `else` executes when the condition is `False`
 
 ### Syntax
-
-```python
 if condition:
     # Executes when True
 else:
     # Executes when False
-```
 
 ### Corporate Example: Candidate Eligibility
-
-```python
 cgpa = 6.5
-
 if cgpa >= 7.0:
     print("Candidate Eligible")
 else:
     print("Candidate Not Eligible")
-```
-
+    
 ### Corporate Example: Login Validation
-
-```python
 entered_password = "python123"
 stored_password = "python123"
 
@@ -151,44 +119,28 @@ if entered_password == stored_password:
     print("Login Successful")
 else:
     print("Invalid Password")
-```
 
-*Note: This is a teaching example. Real applications must never store plaintext passwords; they use secure password hashing and verification.*
+*Note: This is a teaching example. Real applications must never store plaintext passwords; they use secure password hashing and verification*
 
 ### Common Mistake
-
-```python
 is_eligible = True
-
 # Unnecessary comparison
 if is_eligible == True:
     print("Eligible")
-```
 
 Cleaner:
-
-```python
 if is_eligible:
     print("Eligible")
-```
 
-**Rule:** When a variable already contains a Boolean value, use it directly.
+**Rule:** When a variable already contains a Boolean value, use it directly
 
----
+## 𝟕. 𝐈𝐅-𝐄𝐋𝐈𝐅-𝐄𝐋𝐒𝐄 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭
+Real applications often require more than two possible outcomes
+`if-elif-else` allows Python to evaluate multiple conditions from top to bottom
 
-## 7. IF-ELIF-ELSE Statement
-
-### Concept
-
-Real applications often require more than two possible outcomes.
-
-`if-elif-else` allows Python to evaluate multiple conditions from top to bottom.
-
-**Golden Rule:** Python executes the first matching condition and skips the remaining `elif` and `else` blocks.
+**𝐆𝐨𝐥𝐝𝐞𝐧 𝐑𝐮𝐥𝐞:** Python executes the first matching condition and skips the remaining `elif` and `else` blocks
 
 ### Syntax
-
-```python
 if condition_1:
     statement_1
 
@@ -200,13 +152,9 @@ elif condition_3:
 
 else:
     default_statement
-```
 
-### Corporate Example: Student Performance Classification
-
-```python
+### 𝐶𝑜𝑟𝑝𝑜𝑟𝑎𝑡𝑒 𝐸𝑥𝑎𝑚𝑝𝑙𝑒: Student Performance Classification
 marks = 82
-
 if marks >= 90:
     print("Excellent")
 
@@ -218,29 +166,20 @@ elif marks >= 50:
 
 else:
     print("Needs Improvement")
-```
 
-### Why Condition Ordering Matters
-
+### 𝑾𝒉𝒚 𝑪𝒐𝒏𝒅𝒊𝒕𝒊𝒐𝒏 𝑶𝒓𝒅𝒆𝒓𝒊𝒏𝒈 𝑴𝒂𝒕𝒕𝒆𝒓𝒔
 Incorrect ordering:
-
-```python
 marks = 95
-
 if marks >= 40:
     print("Pass")
 
 elif marks >= 90:
     print("Excellent")
-```
 
-The output is `Pass`, because the first condition already matched.
+The output is `Pass`, because the first condition already matched
 
 Correct ordering:
-
-```python
 marks = 95
-
 if marks >= 90:
     print("Excellent")
 
@@ -249,30 +188,21 @@ elif marks >= 40:
 
 else:
     print("Fail")
-```
 
-**Developer rule:** Arrange overlapping conditions from the most specific or highest threshold to the broader conditions.
+**𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒓 𝒓𝒖𝒍𝒆:** Arrange overlapping conditions from the most specific or highest threshold to the broader conditions.
 
----
-
-## 8. Logical Operators — AND, OR, NOT
-
-Logical operators combine or reverse Boolean conditions.
+## 𝟖. 𝐋𝐨𝐠𝐢𝐜𝐚𝐥 𝐎𝐩𝐞𝐫𝐚𝐭𝐨𝐫𝐬 — AND, OR, NOT
+Logical operators combine or reverse Boolean conditions
 
 ### A. AND
-
-**Concept:** Every condition must be `True` for the complete expression to be `True`.
-
-| A | B | A and B |
-|---|---|---|
-| True | True | True |
-| True | False | False |
-| False | True | False |
-| False | False | False |
+**𝐂𝐨𝐧𝐜𝐞𝐩𝐭:** Every condition must be `True` for the complete expression to be `True`.
+ A        B    A and B 
+ True | True | True |
+ True | False | False |
+False | True | False |
+False | False | False |
 
 Corporate example: Examination eligibility
-
-```python
 cgpa = 7.8
 attendance = 82
 backlogs = 0
@@ -282,22 +212,16 @@ if cgpa >= 7.0 and attendance >= 75 and backlogs == 0 and hall_ticket:
     print("Eligible for Examination")
 else:
     print("Eligibility Criteria Not Met")
-```
+    
+### B. OR- At least one condition must be `True`
 
-### B. OR
-
-**Concept:** At least one condition must be `True`.
-
-| A | B | A or B |
-|---|---|---|
-| True | True | True |
-| True | False | True |
-| False | True | True |
-| False | False | False |
+ A      B     A or B 
+ True | True | True 
+ True | False | True 
+ False | True | True 
+ False | False | False 
 
 Corporate example: Candidate profile screening
-
-```python
 projects = 5
 internships = 1
 
@@ -305,15 +229,9 @@ if projects >= 5 or internships >= 3:
     print("Meets Initial Profile Criteria")
 else:
     print("Build More Practical Experience")
-```
 
-### C. NOT
-
-**Concept:** `not` reverses a Boolean value.
-
-```python
+### C. NOT - `not` reverses a Boolean value.
 is_blocked = False
-
 if not is_blocked:
     print("Account Access Allowed")
 else:
@@ -321,68 +239,43 @@ else:
 ```
 
 ### Important: Short-Circuit Evaluation
-
-Python evaluates logical expressions efficiently.
+Python evaluates logical expressions efficiently
 
 - With `and`, if the left condition is `False`, Python does not need to evaluate the right side.
 - With `or`, if the left condition is `True`, Python does not need to evaluate the right side.
 
 ### Common OR Mistake
-
 Incorrect:
-
-```python
 skill = "Python"
-
 if skill == "Python" or "SQL":
     print("Skill Matched")
-```
 
 Correct:
-
-```python
 if skill == "Python" or skill == "SQL":
     print("Skill Matched")
-```
 
 Cleaner:
-
-```python
 if skill in {"Python", "SQL"}:
     print("Skill Matched")
-```
 
-**Remember:** Every comparison in a logical expression must be written explicitly unless you are using a valid membership check.
+**Remember:** Every comparison in a logical expression must be written explicitly unless you are using a valid membership check
 
 ### Important: Operator Precedence
+`and` is evaluated before `or`
+Avoid ambiguous business rules. Use parentheses to make the intended logic clear
 
-`and` is evaluated before `or`.
-
-Avoid ambiguous business rules. Use parentheses to make the intended logic clear.
-
-```python
 if (attendance >= 75 and backlogs == 0) or special_permission:
     print("Eligible for Review")
-```
 
-Never assume a complex eligibility rule is correct without testing it against real cases.
-
----
+-> Never assume a complex eligibility rule is correct without testing it against real cases
 
 ## 9. IN and NOT IN — Membership Operators
-
-### Concept
-
 Membership operators check whether a value exists inside a collection such as a list, tuple, set, dictionary, or string.
 
-```python
 value in collection
 value not in collection
-```
 
 ### Corporate Example: Required Skill Verification
-
-```python
 skills = {"Python", "SQL", "Git"}
 required_skills = {"Python", "SQL"}
 
@@ -390,89 +283,50 @@ if required_skills.issubset(skills):
     print("Required Skills Available")
 else:
     print("Missing Required Skills")
-```
 
 ### More Examples
-
-```python
 skills = ["Python", "SQL", "Excel"]
-
 print("Python" in skills)       # True
 print("Java" in skills)         # False
 print("Java" not in skills)     # True
-```
 
 **Important:**
+- `in` checks dictionary keys, not values
+- Sets are useful for membership checks and removing duplicate values
+- Use `not in` when checking that an item is absent
 
-- `in` checks dictionary keys, not values.
-- Sets are useful for membership checks and removing duplicate values.
-- Use `not in` when checking that an item is absent.
-
----
-
-## 10. Ternary Conditional Expression
-
-### Concept
-
-A ternary expression assigns one of two values based on a condition in a single line.
+## 10. Ternary Conditional Expression - A ternary expression assigns one of two values based on a condition in a single line.
 
 ### Syntax
-
-```python
 result = value_if_true if condition else value_if_false
-```
 
 ### Corporate Example: Application Status
-
-```python
 cgpa = 7.8
-
 status = "Shortlisted" if cgpa >= 7.0 else "Not Shortlisted"
-
 print(status)
-```
 
 ### More Examples
-
-```python
 backlogs = 0
-
 result = "Clean Record" if backlogs == 0 else "Backlogs Present"
-
 print(result)
-```
 
-**Mentor rule:** Use ternary expressions for simple assignments. When the logic becomes complex or requires multiple actions, use normal `if-elif-else` statements.
+**Mentor rule:** Use ternary expressions for simple assignments. When the logic becomes complex or requires multiple actions, use normal `if-elif-else` statements
 
-Avoid deeply nested ternary expressions because they reduce readability.
+Avoid deeply nested ternary expressions because they reduce readability
 
----
-
-## 11. Nested IF Statements
-
-### Concept
-
-A nested `if` is a conditional statement inside another conditional statement.
-
+## 11. Nested IF Statements - A nested `if` is a conditional statement inside another conditional statement
 Use it when a later decision should only be checked after an earlier condition succeeds.
 
 ### Syntax
-
-```python
 if outer_condition:
-
     if inner_condition:
         statement
     else:
         statement
-
 else:
     statement
-```
 
 ### Corporate Example: Multi-Stage Internship Screening
-
-```python
 cgpa = 7.8
 backlogs = 0
 skills = {"Python", "SQL"}
@@ -480,76 +334,50 @@ required_skills = {"Python", "SQL"}
 
 if cgpa >= 7.0:
     print("Stage 1 Passed: CGPA Verified")
-
     if backlogs == 0:
         print("Stage 2 Passed: Backlogs Verified")
 
         if required_skills.issubset(skills):
             print("Stage 3 Passed: Skills Verified")
             print("Eligible for Internship")
-
         else:
             print("Rejected: Required Skills Missing")
-
     else:
         print("Rejected: Active Backlogs Present")
-
 else:
     print("Rejected: CGPA Requirement Not Met")
-```
 
 ### When Should You Use Nested IF?
-
 Use nested conditions when:
-
 - The next decision depends on the previous decision.
 - Each failed stage needs a different message.
 - You need to avoid performing later checks before earlier requirements pass.
 
 ### Nested IF vs AND
-
 For simple eligibility checks, prefer:
-
-```python
 if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
     print("Eligible")
-```
 
-Do not create unnecessary nested blocks when one clear logical condition is sufficient.
-
----
+-> Do not create unnecessary nested blocks when one clear logical condition is sufficient.
 
 ## 12. Indentation — Python's Structure
-
 Python uses indentation to identify which statements belong to a conditional block.
 
 Correct:
-
-```python
 if True:
     print("Valid")
-```
 
 Incorrect:
-
-```python
 if True:
 print("Invalid Indentation")
-```
 
-The second example raises an `IndentationError`.
-
+The second example raises an `IndentationError`
 **Professional coding rule:** Maintain consistent indentation. Use four spaces per indentation level.
 
----
-
-## 13. Visual Decision-Making Practice
-
+# 13. Visual Decision-Making Practice
 ### Example: Online Order Checkout
-
 A simplified checkout process:
 
-```text
 Customer clicks Pay
         |
         v
@@ -568,8 +396,6 @@ Reject      Verify payment
 ```
 
 ### Example: Secure Application Login
-
-```text
 User enters credentials
           |
           v
@@ -584,89 +410,71 @@ Reject       Check password
             No         Yes
             |           |
        Reject Login   Login Success
-```
 
 These are simplified learning models. Production systems include additional security, validation, logging, error handling, and service checks.
 
----
 
-## 14. Common Mistakes Developers Must Avoid
+## 𝟏𝟒. 𝐂𝐨𝐦𝐦𝐨𝐧 𝐌𝐢𝐬𝐭𝐚𝐤𝐞𝐬 𝐃𝐞𝐯𝐞𝐥𝐨𝐩𝐞𝐫𝐬 𝐌𝐮𝐬𝐭 𝐀𝐯𝐨𝐢𝐝
+ 𝑴𝒊𝒔𝒕𝒂𝒌𝒆                                  | 𝑪𝒐𝒓𝒓𝒆𝒄𝒕 𝒂𝒑𝒑𝒓𝒐𝒂𝒄𝒉 
+ Using `=` instead of `==` in a condition | Use `==` for comparison 
+ Incorrect order of `elif` conditions     | Check higher or more specific thresholds first 
+ Writing `skill == "Python" or "SQL"`     | Compare both values explicitly or use membership 
+ Unnecessary nested conditions            | Use `and` when it improves clarity 
+ Mixing `and` and `or` without clarity    | Use parentheses 
+ Incorrect indentation                    | Maintain four spaces per level 
+ Overusing ternary expressions            | Prefer readable conditional blocks 
+ Testing only one input                   | Test boundaries, invalid values and every branch|
 
-| Mistake | Correct approach |
-|---|---|
-| Using `=` instead of `==` in a condition | Use `==` for comparison |
-| Incorrect order of `elif` conditions | Check higher or more specific thresholds first |
-| Writing `skill == "Python" or "SQL"` | Compare both values explicitly or use membership |
-| Unnecessary nested conditions | Use `and` when it improves clarity |
-| Mixing `and` and `or` without clarity | Use parentheses |
-| Incorrect indentation | Maintain four spaces per level |
-| Overusing ternary expressions | Prefer readable conditional blocks |
-| Testing only one input | Test boundaries, invalid values and every branch |
+## 𝟏𝟓. 𝐐𝐮𝐚𝐥𝐢𝐭𝐲 𝐀𝐬𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐌𝐢𝐧𝐝𝐬𝐞𝐭 — Test Every Decision
+A developer should not test only the successful scenario - For a marks classification system, test:
 
----
+Input | Expected category 
+ 95 | Excellent 
+ 90 | Excellent 
+ 89 | Good 
+ 75 | Good 
+ 74 | Average 
+ 50 | Average 
+ 49 | Needs Improvement 
+ 0 | Needs Improvement 
 
-## 15. Quality Assurance Mindset — Test Every Decision
-
-A developer should not test only the successful scenario.
-
-For a marks classification system, test:
-
-| Input | Expected category |
-|---:|---|
-| 95 | Excellent |
-| 90 | Excellent |
-| 89 | Good |
-| 75 | Good |
-| 74 | Average |
-| 50 | Average |
-| 49 | Needs Improvement |
-| 0 | Needs Improvement |
-
-These are boundary-value tests. They help reveal mistakes at the edges of decision rules.
-
+These are boundary-value tests. They help reveal mistakes at the edges of decision rules
 Also test:
-- Normal inputs.
-- Minimum and maximum permitted values.
-- Invalid values.
-- Missing inputs.
-- Values exactly at the threshold.
-- Every possible execution branch.
+- Normal inputs
+- Minimum and maximum permitted values
+- Invalid values
+- Missing inputs
+- Values exactly at the threshold
+- Every possible execution branch
 
----
 
-# 16. Major Practical Challenge
+# 𝟏𝟔. 𝐌𝐚𝐣𝐨𝐫 𝐏𝐫𝐚𝐜𝐭𝐢𝐜𝐚𝐥 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞
 ## Build a Placement Eligibility Engine
 
-**Scenario:** ALGONEX wants a simple screening program that evaluates whether a candidate meets the initial eligibility criteria for a placement drive.
+**𝑺𝒄𝒆𝒏𝒂𝒓𝒊𝒐:** ALGONEX wants a simple screening program that evaluates whether a candidate meets the initial eligibility criteria for a placement drive.
 
-### Business Requirements
-
+### ʙᴜꜱɪɴᴇꜱꜱ ʀᴇꞯᴜɪʀᴇᴍᴇɴᴛꜱ
 Accept the following inputs:
+1. Candidate CGPA
+2. Attendance percentage
+3. Number of active backlogs
+4. Python skill status
 
-1. Candidate CGPA.
-2. Attendance percentage.
-3. Number of active backlogs.
-4. Python skill status.
+### ᴇʟɪɢɪʙɪʟɪᴛʏ ʀᴜʟᴇꜱ
 
-### Eligibility Rules
+ Requirement | Condition 
+ CGPA | At least 7.0 
+ Attendance | At least 75% 
+ Backlogs | Must be zero 
+ Python Skills | Must be available 
 
-| Requirement | Condition |
-|---|---|
-| CGPA | At least 7.0 |
-| Attendance | At least 75% |
-| Backlogs | Must be zero |
-| Python Skills | Must be available |
-
-### Expected Behaviour
-
-- Display `Eligible for Placement Drive` only when every condition is satisfied.
-- Display the exact reason for ineligibility.
-- Validate the inputs before making the decision.
-- Do not stop at a single generic failure message when multiple criteria fail.
+### 𝑬𝒙𝒑𝒆𝒄𝒕𝒆𝒅 𝑩𝒆𝒉𝒂𝒗𝒊𝒐𝒖𝒓
+- Display `Eligible for Placement Drive` only when every condition is satisfied
+- Display the exact reason for ineligibility
+- Validate the inputs before making the decision
+- Do not stop at a single generic failure message when multiple criteria fail
 
 ### Sample Output
-
-```text
 Enter CGPA: 6.5
 Enter Attendance: 82
 Enter Backlogs: 0
@@ -674,10 +482,8 @@ Python Skills Available? yes
 
 Result: Not Eligible
 Reason: CGPA requirement not met.
-```
 
-### Development Expectations
-
+### 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒎𝒆𝒏𝒕 𝑬𝒙𝒑𝒆𝒄𝒕𝒂𝒕𝒊𝒐𝒏𝒔
 - Identify inputs, conditions, decisions and outputs.
 - Write pseudocode before Python code.
 - Draw the decision flow.
@@ -685,81 +491,60 @@ Reason: CGPA requirement not met.
 - Test every condition and boundary.
 - Explain the output.
 
----
+# 𝟏𝟕. 𝐇𝐨𝐦𝐞𝐰𝐨𝐫𝐤 — 𝐈𝐧𝐝𝐢𝐯𝐢𝐝𝐮𝐚𝐥 𝐏𝐫𝐨𝐛𝐥𝐞𝐦 𝐒𝐨𝐥𝐯𝐢𝐧𝐠
+**Do not copy solutions from the internet or AI tools. Understand the requirement, design the logic and implement it yourself**
 
-# 17. Homework — Individual Problem Solving
-
-**Do not copy solutions from the internet or AI tools. Understand the requirement, design the logic and implement it yourself.**
-
-### Problem 1 — Largest of Three Numbers
-
-Accept three numbers and identify the largest.
-
-Requirements:
+### ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟙 — 𝕃𝕒𝕣𝕘𝕖𝕤𝕥 𝕠𝕗 𝕋𝕙𝕣𝕖𝕖 ℕ𝕦𝕞𝕓𝕖𝕣𝕤
+Accept three numbers and identify the largest
+𝑅𝑒𝑞𝑢𝑖𝑟𝑒𝑚𝑒𝑛𝑡𝑠:
 - Handle all three possible largest values.
 - Handle two equal numbers.
 - Handle all three numbers being equal.
 
-### Problem 2 — Leap Year Checker
-
-Accept a year and determine whether it is a leap year.
-
+### ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟚 — 𝕃𝕖𝕒𝕡 𝕐𝕖𝕒𝕣 ℂ𝕙𝕖𝕔𝕜𝕖𝕣
+Accept a year and determine whether it is a leap year
 Rules:
 - A year divisible by 400 is a leap year.
 - A year divisible by 100 but not 400 is not a leap year.
 - Otherwise, a year divisible by 4 is a leap year.
 
-Test: `2024`, `1900`, `2000`, `2025`.
+𝐓𝐞𝐬𝐭: `2024`, `1900`, `2000`, `2025`
 
 ### Problem 3 — Triangle Validity Checker
-
-Accept three side lengths.
-
+Accept three side lengths
 A triangle is valid only if:
+- All three sides are positive
+- The sum of any two sides must be greater than the third side
 
-- All three sides are positive.
-- The sum of any two sides must be greater than the third side.
+Display whether the triangle is valid
 
-Display whether the triangle is valid.
-
-### Problem 4 — Grade Calculator
-
-Accept marks and calculate a grade.
-
+### 𝐏𝐫𝐨𝐛𝐥𝐞𝐦 𝟒 — 𝐆𝐫𝐚𝐝𝐞 𝐂𝐚𝐥𝐜𝐮𝐥𝐚𝐭𝐨𝐫
+Accept marks and calculate a grade
 Use the following rules:
+ Marks | Grade 
+ 90–100 | A 
+ 75–89 | B 
+ 50–74 | C 
+ 0–49 | F 
 
-| Marks | Grade |
-|---|---|
-| 90–100 | A |
-| 75–89 | B |
-| 50–74 | C |
-| 0–49 | F |
-
-Requirements:
+𝑹𝒆𝒒𝒖𝒊𝒓𝒆𝒎𝒆𝒏𝒕𝒔:
 - Reject marks below 0 or above 100.
 - Handle exact boundary values.
 - Use `if-elif-else`.
 
-### Problem 5 — Choose Your Own Adventure
+### ℙ𝕣𝕠𝕓𝕝𝕖𝕞 𝟝 — ℂ𝕙𝕠𝕠𝕤𝕖 𝕐𝕠𝕦𝕣 𝕆𝕨𝕟 𝔸𝕕𝕧𝕖𝕟𝕥𝕦𝕣𝕖
+Build a text-based decision game
+𝑹𝒆𝒒𝒖𝒊𝒓𝒆𝒎𝒆𝒏𝒕𝒔:
+- At least 3 decision points
+- At least 4 possible endings
+- Use `if`, `elif`, `else`, and nested conditions
+- Make the user's choices affect the final outcome
+- Test different paths
 
-Build a text-based decision game.
-
-Requirements:
-- At least 3 decision points.
-- At least 4 possible endings.
-- Use `if`, `elif`, `else`, and nested conditions.
-- Make the user's choices affect the final outcome.
-- Test different paths.
-
----
-
-## 18. Submission Guidelines
-
-Create a GitHub repository or use your assigned Python practice repository.
-
+## 𝟏𝟖. 𝑺𝒖𝒃𝒎𝒊𝒔𝒔𝒊𝒐𝒏 𝑮𝒖𝒊𝒅𝒆𝒍𝒊𝒏𝒆𝒔
+Create a GitHub repository or use your assigned Python practice repository
 Suggested folder structure:
 
-```text
 Conditional-Statements/
 │
 ├── 01_if_statement.py
@@ -781,46 +566,35 @@ Conditional-Statements/
 ```
 
 Every submission must contain:
-- Problem statement.
-- Python implementation.
-- Sample inputs and outputs.
-- At least five meaningful test cases.
-- A short explanation of the decision logic.
-
----
+- Problem statement
+- Python implementation
+- Sample inputs and outputs
+- At least five meaningful test cases
+- A short explanation of the decision logic
 
 ## 19. Internship Preparation — Think Like a Developer
-
-Companies do not hire candidates because they can memorize `if`, `else`, or `elif`.
-
+Companies do not hire candidates because they can memorize `if`, `else`, or `elif`
 They look for candidates who can understand requirements, write correct logic, identify edge cases, debug problems, and explain their decisions.
 
-### Your weekly execution targets
+### 𝐘𝐨𝐮𝐫 𝐰𝐞𝐞𝐤𝐥𝐲 𝐞𝐱𝐞𝐜𝐮𝐭𝐢𝐨𝐧 𝐭𝐚𝐫𝐠𝐞𝐭𝐬
+- Build one small working feature using conditional logic
+- Push clean, meaningful commits to GitHub
+- Write a proper README for every project
+- Test normal, invalid, and boundary scenarios
+- Practice explaining your code without reading it
+- Seek code reviews and incorporate feedback
+- Apply to verified internship opportunities with a project-backed profile
 
-- Build one small working feature using conditional logic.
-- Push clean, meaningful commits to GitHub.
-- Write a proper README for every project.
-- Test normal, invalid, and boundary scenarios.
-- Practice explaining your code without reading it.
-- Seek code reviews and incorporate feedback.
-- Apply to verified internship opportunities with a project-backed profile.
-
-### Suggested Portfolio Features
-
+### 𝐒𝐮𝐠𝐠𝐞𝐬𝐭𝐞𝐝 𝐏𝐨𝐫𝐭𝐟𝐨𝐥𝐢𝐨 𝐅𝐞𝐚𝐭𝐮𝐫𝐞𝐬
 1. **Login Validation Module** — Handle authentication outcomes and invalid attempts.
 2. **Inventory Availability Checker** — Prevent ordering unavailable products.
 3. **Placement Eligibility Engine** — Evaluate multi-condition candidate requirements.
 4. **Support Ticket Priority Router** — Assign priorities based on severity and business rules.
 5. **Student Performance Classifier** — Categorize marks and generate results.
 
----
-
-# 20. Final Mentor Message
-
-> I am not interested in how many lines of Python code you can memorize. I want to see how you think.
-
+# 𝟐𝟎. 𝐅𝐢𝐧𝐚𝐥 𝐌𝐞𝐧𝐭𝐨𝐫 𝐌𝐞𝐬𝐬𝐚𝐠𝐞
+> I am not interested in how many lines of Python code you can memorize. I want to see how you think
 When you receive a business requirement, identify:
-
 1. What are the inputs?
 2. What conditions must be checked?
 3. What decisions must the program make?
@@ -830,12 +604,10 @@ When you receive a business requirement, identify:
 
 **Copying code is not development. Understanding a requirement, designing its logic, implementing it, testing it and explaining why it works — that is development.**
 
----
+**ᴀʟɢᴏɴᴇX ɪᴛ ꜱᴏʟᴜᴛɪᴏɴꜱ**  
+**ᴀʟɢᴏɴᴇX ꜱᴘᴀʀᴋ ᴛʀᴀɪɴɪɴɢ 2027**  
+*ʟᴇᴀʀɴ – ʙᴜɪʟᴅ – ɢᴇᴛ ʜɪʀᴇᴅ*
 
-**ALGONEX IT Solutions**  
-**ALGONEX SPARK TRAINING 2027**  
-*Learn – Build – Get Hired*
-
-**Lesson:** Week 3 | Day 1 — Conditional Statements & Boolean Logic  
-**Learning resource:** [Open the interactive class whiteboard](https://www.tldraw.com/f/uo63zQRBevBfaSKQmDAED)
+**𝐋𝐞𝐬𝐬𝐨𝐧:** 𝐖𝐞𝐞𝐤 𝟑 | 𝐃𝐚𝐲 𝟏 — 𝐂𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐚𝐥 𝐒𝐭𝐚𝐭𝐞𝐦𝐞𝐧𝐭𝐬 & 𝐁𝐨𝐨𝐥𝐞𝐚𝐧 𝐋𝐨𝐠𝐢𝐜  
+**𝐋𝐞𝐚𝐫𝐧𝐢𝐧𝐠 𝐫𝐞𝐬𝐨𝐮𝐫𝐜𝐞:** [𝑶𝒑𝒆𝒏 𝒕𝒉𝒆 𝒊𝒏𝒕𝒆𝒓𝒂𝒄𝒕𝒊𝒗𝒆 𝒄𝒍𝒂𝒔𝒔 𝒘𝒉𝒊𝒕𝒆𝒃𝒐𝒂𝒓𝒅 - https://www.tldraw.com/f/uo63zQRBevBfaSKQmDAED ]
 
