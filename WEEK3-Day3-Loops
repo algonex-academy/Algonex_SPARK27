@@ -63,13 +63,13 @@ A loop is a programming structure that executes a block of code repeatedly based
 
 ─━─━ ### Python provides two primary loops ─━─━
  Loop          Best suited for 
- `for` loop | Iterating over a sequence or a known range 
- `while` loop | Repeating while a condition remains True 
+ `for` loop | Iterating over a sequence or a known range or end point there
+ `while` loop | Repeating while a condition remains True  or NO end-point
 
 ╰┈➤ **Developer rule:** Select the loop based on the problem requirement, not based on which syntax you remember first.
 
 ─━─━ # 03. FOR LOOP ━─━
-A `for` loop iterates over items in an iterable such as a list, tuple, string, set, dictionary, or range
+A `for` loop iterates over items in an iterable/collection such as a list, tuple, string, set, dictionary, or range
 Use it when you want to process each item in a collection or iterate over a known sequence of values
 
 ### Syntax
@@ -77,7 +77,7 @@ for variable in iterable:
     statements
 
 ### 𝙴𝚡𝚊𝚖𝚙𝚕𝚎 𝟷 — 𝙿𝚛𝚒𝚗𝚝 𝙽𝚞𝚖𝚋𝚎𝚛𝚜
-for number in range(1, 6):
+for number in range(10, 60): # Here 6-1=5 is the end point
     print(number)
 
 Output:
@@ -86,20 +86,14 @@ Output:
 3
 4
 5
- ### Understand the Execution
-  Iteration | Value of number | Output |
- 1             1                1 
- 2            2                2 
- 3            3               3 
- 4            4               4 
- 5            5               5 
-Python automatically moves to the next value in the range
-You do not have to manually increment the variable
 
-╰┈➤ ### Corporate Example — Processing Customer Orders
+-> Python automatically moves to the next value in the range
+You do not have to manually increment/Decrement the variable
+
+╰┈➤ ### SPARK Example — Processing Customer Orders
 orders = ["ORD101", "ORD102", "ORD103", "ORD104"]
-for order in orders:
-    print(f"Processing order: {order}")
+for U in orders:
+    print(f"Processing order: {U}")
 
 ╰┈➤ Possible application: An e-commerce backend processes each eligible order in a queue.
 
