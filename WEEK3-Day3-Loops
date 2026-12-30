@@ -10,14 +10,12 @@
 **Track:** Python Fundamentals & Programming Logic  
 **ʟᴇꜱꜱᴏɴ:** ʟᴏᴏᴘꜱ, ɪᴛᴇʀᴀᴛɪᴏɴ, ʟᴏᴏᴘ ᴄᴏɴᴛʀᴏʟ & ʙᴀꜱɪᴄ ᴅᴇʙᴜɢɢɪɴɢ
 
----
-
 # 01. WHY DO SOFTWARE APPLICATIONS NEED LOOPS?
 Imagine an e-commerce application processing 10,000 customer orders
 Would a developer write the same processing code 10,000 times?
 Absolutely not
 
-A loop allows a program to execute a block of code repeatedly without writing duplicate instructions.
+-> A loop allows a program to execute a block of code repeatedly without writing duplicate instructions.
 
 ### 𝗥𝗲𝗮𝗹-𝘄𝗼𝗿𝗹𝗱 𝗰𝗼𝗿𝗽𝗼𝗿𝗮𝘁𝗲 𝗮𝗽𝗽𝗹𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀
 Business / Product | Where loops are used 
@@ -41,8 +39,8 @@ Consider these requirements:
 ╰┈➤ Question: Can you solve all five problems efficiently without loops?
 That is why iteration is a fundamental programming concept
 
-✧･ﾟ:* # 02. WHAT IS A LOOP?
-A loop is a programming structure that executes a block of code repeatedly based on a sequence or condition.
+･ﾟ:* # 02. WHAT IS A LOOP?
+A loop is a programming structure that executes a block of code repeatedly based on a sequence or condition
 
 ### ᗷᗩᔕIᑕ E᙭EᑕᑌTIOᑎ ᖴᒪOᗯ
         START
@@ -230,12 +228,10 @@ number = 1
 
 while number <= 5:
     print(number)
-
-# The value never changes. The condition remains True forever.
+# The value never changes. The condition remains True forever
 
 Correct:
 number = 1
-
 while number <= 5:
     print(number)
     number += 1
