@@ -1,0 +1,1242 @@
+# 𝔸𝕃𝔾𝕆ℕ𝔼𝕏 𝕊ℙ𝔸ℝ𝕂 𝟚𝟘𝟚𝟟
+# 𝕎𝔼𝔼𝕂 𝟛 | 𝔻𝔸𝕐 𝟚 — 𝕃𝕆𝕆ℙ𝕊 & 𝔻𝔼𝔹𝕌𝔾𝔾𝕀ℕ𝔾
+
+**Python Fundamentals & Programming Logic**
+> **Think in repetitions. Write efficient logic. Debug with confidence.**
+
+> A developer does not write the same instruction 100 times. A developer identifies the repetition, designs the loop, controls its execution, and makes sure it terminates correctly.
+
+**Session Date:** ─━─━ Wednesday, 30 December 2026 ─━─━
+**Track:** Python Fundamentals & Programming Logic  
+**ʟᴇꜱꜱᴏɴ:** ʟᴏᴏᴘꜱ, ɪᴛᴇʀᴀᴛɪᴏɴ, ʟᴏᴏᴘ ᴄᴏɴᴛʀᴏʟ & ʙᴀꜱɪᴄ ᴅᴇʙᴜɢɢɪɴɢ
+
+---
+
+# 01. WHY DO SOFTWARE APPLICATIONS NEED LOOPS?
+Imagine an e-commerce application processing 10,000 customer orders
+Would a developer write the same processing code 10,000 times?
+Absolutely not
+
+A loop allows a program to execute a block of code repeatedly without writing duplicate instructions.
+
+### 𝗥𝗲𝗮𝗹-𝘄𝗼𝗿𝗹𝗱 𝗰𝗼𝗿𝗽𝗼𝗿𝗮𝘁𝗲 𝗮𝗽𝗽𝗹𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀
+Business / Product | Where loops are used 
+ Amazon / E-commerce | Processing multiple orders and inventory records 
+ Banking Applications | Repeating transactions and processing statements 
+ WhatsApp | Displaying messages from a conversation 
+ Netflix | Iterating through content recommendations 
+ Food Delivery Apps | Processing restaurants, menus and delivery requests 
+ Payment Systems | Checking transaction status and retrying eligible operations
+ Data Analytics | Processing rows, columns and records in datasets 
+ Automation Systems | Repeating tasks until a required condition is met 
+
+### 𝗧𝗵𝗶𝗻𝗸 𝗟𝗶𝗸𝗲 𝗮𝗻 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿
+Consider these requirements:
+1. Print numbers from 1 to 100
+2. Process 500 customer records.
+3. Ask a user to enter a correct password.
+4. Continue displaying an ATM menu until the user selects Exit.
+5. Generate a pyramid using stars.
+
+╰┈➤ Question: Can you solve all five problems efficiently without loops?
+That is why iteration is a fundamental programming concept
+
+✧･ﾟ:* # 02. WHAT IS A LOOP?
+A loop is a programming structure that executes a block of code repeatedly based on a sequence or condition.
+
+### ᗷᗩᔕIᑕ E᙭EᑕᑌTIOᑎ ᖴᒪOᗯ
+        START
+          |
+          v
+    Check / Get Item
+          |
+          v
+      Execute Code
+          |
+          v
+    More iterations?
+       /       \
+     YES        NO
+      |          |
+      |          v
+      +------> END
+
+─━─━ ### Python provides two primary loops ─━─━
+ Loop          Best suited for 
+ `for` loop | Iterating over a sequence or a known range 
+ `while` loop | Repeating while a condition remains True 
+
+╰┈➤ **Developer rule:** Select the loop based on the problem requirement, not based on which syntax you remember first.
+
+─━─━ # 03. FOR LOOP ━─━
+A `for` loop iterates over items in an iterable such as a list, tuple, string, set, dictionary, or range
+Use it when you want to process each item in a collection or iterate over a known sequence of values
+
+### Syntax
+for variable in iterable:
+    statements
+
+### 𝙴𝚡𝚊𝚖𝚙𝚕𝚎 𝟷 — 𝙿𝚛𝚒𝚗𝚝 𝙽𝚞𝚖𝚋𝚎𝚛𝚜
+for number in range(1, 6):
+    print(number)
+
+Output:
+1
+2
+3
+4
+5
+ ### Understand the Execution
+  Iteration | Value of number | Output |
+ 1             1                1 
+ 2            2                2 
+ 3            3               3 
+ 4            4               4 
+ 5            5               5 
+Python automatically moves to the next value in the range
+You do not have to manually increment the variable
+
+╰┈➤ ### Corporate Example — Processing Customer Orders
+orders = ["ORD101", "ORD102", "ORD103", "ORD104"]
+for order in orders:
+    print(f"Processing order: {order}")
+
+╰┈➤ Possible application: An e-commerce backend processes each eligible order in a queue.
+
+### Corporate Example — Sending Notifications
+customers = ["Rahul", "Sneha", "Arjun"]
+for customer in customers:
+    print(f"Sending notification to {customer}")
+
+↳ Real development lesson: When the task is to process every item in a collection, iterate directly over the collection instead of creating unnecessary counters.
+
+# 𝟘𝟜. 𝕄𝔸𝕊𝕋𝔼ℝ𝕀ℕ𝔾 ℝ𝔸ℕ𝔾𝔼()
+`range()` generates a sequence of integers commonly used with `for` loops.
+
+It supports three forms.
+## A. range(stop)
+for i in range(5):
+    print(i)
+
+Output:
+0
+1
+2
+3
+4
+The sequence starts at `0` and stops before `5`
+
+## B. range(start, stop)
+for i in range(1, 6):
+    print(i)
+
+Output:
+1
+2
+3
+4
+5
+
+## C. range(start, stop, step)
+for i in range(2, 11, 2):
+    print(i)
+
+Output:
+1
+4
+6
+8
+10
+
+The third argument controls the increment
+
+### Reverse Iteration
+for i in range(10, 0, -1):
+    print(i)
+
+Output:
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+
+### CRITICAL CONCEPT — Stop Value Is Exclusive
+range(1, 5) # Produces: 1, 2, 3, 4
+
+It does not include `5`
+This is one of the most common causes of off-by-one errors
+
+### Quick Practice
+Predict the output before running:
+for i in range(3, 15, 3):
+    print(i)
+
+for i in range(10, 0, -2):
+    print(i)
+
+# 05. WHILE LOOP
+A `while` loop repeatedly executes a block of code as long as its condition remains `True`
+Use it when the number of repetitions is not known in advance or depends on a changing condition
+
+### Syntax
+while condition:
+    statements
+
+### Example — Print Numbers from 1 to 5
+number = 1
+
+while number <= 5:
+    print(number)
+    number += 1
+
+Output:
+10
+2
+3
+4
+5
+
+### ᴇxᴇᴄᴜᴛɪᴏɴ ᴛʀᴀᴄᴇ
+ Iteration | number before print  Condition            Action 
+ 1         | 1                   | `1 <= 5` → True| Print 1, increment 
+ 2         | 2                   | `2 <= 5` → True | Print 2, increment 
+ 3         | 3                   | `3 <= 5` → True | Print 3, increment  
+ 4         | 4                   | `4 <= 5` → True | Print 4, increment 
+ 5         | 5                   | `5 <= 5` → True | Print 5, increment 
+ 6         | 6 |                  `6 <= 5` → False | Stop 
+
+╰┈➤ ### Corporate Example — OTP Verification Attempts
+correct_otp = "4821"
+attempts = 0
+max_attempts = 3
+
+while attempts < max_attempts:
+    entered_otp = input("Enter OTP: ")
+    if entered_otp == correct_otp:
+        print("OTP Verified")
+        break
+    attempts += 1
+    print("Incorrect OTP")
+
+else:
+    print("Maximum attempts reached")
+# This is a simplified demonstration of an attempt-limited verification flow. Production authentication requires additional security controls, expiration, rate limiting and secure OTP handling.
+
+### Important
+A `while` loop must have a clear path toward termination
+
+Incorrect:
+number = 1
+
+while number <= 5:
+    print(number)
+
+# The value never changes. The condition remains True forever.
+
+Correct:
+number = 1
+
+while number <= 5:
+    print(number)
+    number += 1
+
+╰┈➤ **Mentor warning:** An infinite loop is not an advanced feature when it is accidental. It is a logic defect.
+
+─━─━ # 06. FOR LOOP VS WHILE LOOP ─━─━
+ Comparison | For Loop | While Loop 
+ Main use | Iterate over an iterable | Repeat while a condition is True 
+ Repetition | Often known sequence | Often condition-driven 
+ Counter | Usually handled automatically by iteration | Must be updated when required 
+ Common use | Processing records | Retry systems and menus 
+ Main risk | Incorrect range boundaries | Infinite loops 
+
+### Choose the Appropriate Loop
+ Requirement | Recommended loop 
+ Print numbers from 1 to 100 | `for` 
+ Process all customers in a list | `for` 
+ Display a menu until Exit | `while` 
+ Ask for a correct password with limited attempts | `while` 
+ Generate a star pattern | Nested `for` 
+ Read input until the user types `done` | `while` 
+
+# 07. SENTINEL- CONTROLLED LOOPS
+A sentinel value is a special input that tells a loop when to stop
+
+For example, a user can continue entering numbers until they type `done`.
+### Corporate Example — Simple Expense Collection
+total = 0
+entry = input("Enter expense amount or type done: ")
+while entry.lower() != "done":
+    try:
+        amount = float(entry)
+        if amount < 0:
+            print("Expense cannot be negative")
+        else:
+            total += amount
+    except ValueError:
+        print("Enter a valid number or done")
+
+    entry = input("Enter next expense or type done: ")
+print(f"Total Expenses: ₹{total}")
+
+### Execution Flow
+User enters expense
+        |
+        v
+Is input "done"?
+    /       \
+  YES        NO
+   |          |
+   |      Validate input
+   |          |
+   |      Add expense
+   |          |
+   |      Ask again
+   |          |
+   +----------+
+        |
+        v
+Display total
+
+**Business application:** Expense collection, survey responses, command-line tools and data-entry systems.
+
+# 08. LOOP CONTROL STATEMENTS
+Python provides control statements that change the normal execution flow of a loop.
+
+The three important concepts in this lesson are:
+- `break`
+- `continue`
+- `else` with loops
+
+## A. BREAK
+`break` immediately terminates the nearest enclosing loop.
+for number in range(1, 10):
+    if number == 5:
+        break
+    print(number)
+
+Output:
+1
+2
+3
+4
+
+The loop stops when the value becomes `5`
+
+### Corporate Example — Stop Searching After Finding an Order
+orders = ["ORD101", "ORD102", "ORD103", "ORD104"]
+target_order = "ORD103"
+
+for order in orders:
+    if order == target_order:
+        print("Order Found")
+        break
+
+Once the required order is found, further searching is unnecessary in this simple example.
+
+## B. CONTINUE
+continue` skips the remaining statements in the current iteration and moves to the next iteration.
+
+for number in range(1, 6):
+    if number == 3:
+        continue
+    print(number)
+
+Output:
+1
+2
+4
+5
+
+### Corporate Example — Skip Invalid Records
+customer_ids = ["C101", "", "C103", "", "C105"]
+for customer_id in customer_ids:
+    if customer_id == "":
+        continue
+    print(f"Processing {customer_id}")
+
+This is a simplified illustration of skipping records that fail a basic validation check.
+
+## C. LOOP ELSE
+A loop can contain an `else` block
+The loop's `else` executes when the loop finishes normally without being terminated by `break`.
+
+This works with both `for` and `while`
+
+### Example
+for number in range(1, 5):
+    print(number)
+else:
+    print("Loop completed normally")
+
+Output:
+1
+2
+3
+4
+Loop completed normally
+
+### What Happens When BREAK Is Used?
+for number in range(1, 5):
+    if number == 3:
+        break
+    print(number)
+
+else:
+    print("Loop completed normally")
+
+Output:
+1
+2
+
+The `else` block does not execute because the loop was terminated by `break`.
+
+### Corporate Example — Searching for a Customer
+customer_ids = ["C101", "C102", "C103"]
+target = "C105"
+
+for customer_id in customer_ids:
+    if customer_id == target:
+        print("Customer Found")
+        break
+else:
+    print("Customer Not Found")
+
+╰┈➤ **Golden Rule:** `else` on a loop is associated with normal completion, not with the `if` statement.
+Also remember: `continue` does not terminate a loop. A loop can still reach its `else` block after continuing through its iterations.
+
+# 09. NESTED LOOPS
+A nested loop is a loop placed inside another loop
+The outer loop controls the larger repetition, while the inner loop performs its own iterations for each outer iteration.
+
+### Syntax
+for outer in range(1, 4):
+    for inner in range(1, 4):
+        print(outer, inner)
+### Execution
+Outer = 1
+    Inner = 1
+    Inner = 2
+    Inner = 3
+
+Outer = 2
+    Inner = 1
+    Inner = 2
+    Inner = 3
+
+Outer = 3
+    Inner = 1
+    Inner = 2
+    Inner = 3
+```
+
+The inner loop completes all its iterations before the outer loop moves to its next iteration.
+
+### Corporate Example — Product and Variant Processing
+products = ["Laptop", "Mobile"]
+variants = ["Black", "White", "Silver"]
+for product in products:
+
+    for variant in variants:
+        print(f"{product} - {variant}")
+
+This simplified example generates combinations of products and variants.
+
+### Important Performance Insight
+If the outer loop runs 3 times and the inner loop runs 4 times for every outer iteration, the inner operation executes 12 times.
+
+For two nested loops with `n` and `m` iterations, the number of inner executions is generally `n × m`.
+Understand nested loops before using them with large datasets.
+
+# 10. STAR PATTERNS — BUILD STEP BY STEP
+Pattern problems train you to understand:
+- Outer-loop iteration.
+- Inner-loop iteration.
+- Row and column relationships.
+- Repetition and spacing.
+- Nested loop execution.
+**Do not memorize the pattern. Understand how every row is generated.**
+
+## Pattern 1 — Right Triangle
+Expected output:
+*
+* *
+* * *
+* * * *
+* * * * *
+```
+
+### Python Code
+for row in range(1, 6):
+    for column in range(row):
+        print("*", end=" ")
+
+    print()
+
+### Logic
+ Row | Number of stars |
+ 1    | 1 |
+ 2    | 2 |
+ 3    | 3 |
+ 4    | 4 |
+ 5    | 5 |
+The number of stars increases with each row.
+
+## Pattern 2 — Pyramid
+    *
+   * *
+  * * *
+ * * * *
+* * * * *
+
+### Python Code
+rows = 5
+for row in range(1, rows + 1):
+    for space in range(rows - row):
+        print(" ", end="")
+
+    for star in range(row):
+        print("* ", end="")
+    print()
+
+### Logic
+Every row needs two things:
+1. Leading spaces
+2. Repeated stars
+The spaces decrease as the row number increases.
+
+## Pattern 3 — Number Triangle
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+```
+
+### Python Code
+for row in range(1, 6):
+    for number in range(1, row + 1):
+        print(number, end=" ")
+
+    print()
+
+### Challenge
+Modify the code to generate:
+1
+2 2
+3 3 3
+4 4 4 4
+5 5 5 5 5
+```
+Then generate a reverse triangle.
+**↳ Mentor instruction:** Before writing code, identify the number of rows and the number of items in every row.
+
+
+# 11. BASIC DEBUGGING — THINK LIKE A QA ENGINEER
+## What is Debugging?
+Debugging is the process of identifying, understanding and correcting defects in a program.
+
+Writing code is only one part of development.
+A developer must also investigate why a program produces an unexpected result.
+
+### Common Loop Bugs
+ Bug | What happens |
+ Infinite loop | Condition never becomes False |
+ Off-by-one error | Loop executes one time too many or too few |
+ Wrong indentation | Code runs in the wrong block |
+ Wrong range boundary | A required value is skipped |
+ Incorrect counter update | Iteration does not progress correctly |
+ Wrong `break` placement | Loop stops earlier than expected |
+ Incorrect condition | Loop exits at the wrong time |
+
+## A. Print Debugging
+Print debugging means temporarily printing variable values to understand how the program is executing.
+
+### Example — Find the Counter Problem
+number = 1
+while number <= 5:
+    print("DEBUG:", number)
+    number += 1
+
+Output:
+DEBUG: 1
+DEBUG: 2
+DEBUG: 3
+DEBUG: 4
+DEBUG: 5
+```
+The debug statement helps you observe the value during each iteration.
+
+### Debugging with Accumulators
+total = 0
+for number in range(1, 6):
+    total += number
+    print(f"Number: {number}, Total: {total}")
+print("Final Total:", total)
+# The intermediate outputs reveal how the accumulator changes.
+
+**Important:** Remove temporary debug prints before submitting clean production code. Never print passwords, tokens or sensitive customer information in logs.
+
+## B. Reading Tracebacks
+A traceback is Python's report of where an error occurred and how execution reached it.
+
+Example:
+Traceback (most recent call last):
+  File "main.py", line 4, in <module>
+    total += value
+TypeError: unsupported operand type(s)
+```
+
+### How to Read It
+1. Identify the exception type and message at the bottom.
+2. Find the filename and line number.
+3. Inspect the line that failed.
+4. Check the values and data types used on that line.
+5. Reproduce the issue and correct the root cause.
+
+### Common Errors
+ Error       | Typical cause 
+ `NameError` | Using an undefined variable 
+ `TypeError` | Performing an operation on incompatible types 
+ `ValueError` | A value has an unexpected format 
+ `IndexError` | Accessing an invalid list index 
+ `ZeroDivisionError` | Dividing by zero 
+ `IndentationError` | Invalid indentation 
+ `SyntaxError` | Invalid Python syntax 
+
+**Developer rule:** Do not randomly edit code until the error disappears. Understand the cause, fix the cause, and test again.
+
+# 12. OFF-BY-ONE ERRORS — A CRITICAL DEBUGGING CONCEPT
+
+An off-by-one error occurs when a loop executes one more or one fewer time than intended.
+
+### Incorrect Example
+
+```python
+for i in range(1, 5):
+    print(i)
+```
+
+A student expecting 1 to 5 will miss the final value.
+
+### Correct Example
+
+```python
+for i in range(1, 6):
+    print(i)
+```
+
+### Test Your Understanding
+
+| Requirement | Correct range |
+|---|---|
+| Print 1 to 10 | `range(1, 11)` |
+| Print 0 to 9 | `range(10)` |
+| Print 5 to 15 | `range(5, 16)` |
+| Print 10 to 1 | `range(10, 0, -1)` |
+
+Before running a loop, write down:
+
+- Starting value.
+- Stopping condition.
+- Whether the stop value is included.
+- Step size.
+- Expected number of iterations.
+
+---
+
+# 13. MAJOR PRACTICAL PROJECT
+# NUMBER GUESSING GAME PRO
+
+**Project Type:** Console-based Python game  
+**Core Concepts:** `while`, `for`, `if-elif-else`, `break`, `continue`, `loop-else`, input validation and random numbers.
+
+## Business / Product Requirement
+
+Build an interactive number guessing game where the computer generates a secret number and the player must identify it within a limited number of attempts.
+
+### Functional Requirements
+
+| Feature | Expected Behaviour |
+|---|---|
+| Random number | Generate a secret number |
+| Difficulty levels | Easy, Medium and Hard |
+| Limited attempts | Restrict guesses based on difficulty |
+| Higher / Lower hints | Guide the player after an incorrect guess |
+| Input validation | Reject invalid and out-of-range guesses |
+| Win condition | Display success when the number is correct |
+| Lose condition | Reveal the secret number when attempts expire |
+| Play again | Allow the user to start another round |
+| Best score | Track the best score during the current session |
+
+### Difficulty Configuration
+
+| Level | Number Range | Maximum Attempts | Multiplier |
+|---|---:|---:|---:|
+| Easy | 1–10 | 5 | 1 |
+| Medium | 1–50 | 7 | 2 |
+| Hard | 1–100 | 8 | 3 |
+
+### Complete Reference Implementation
+
+```python
+import random
+
+best_score = 0
+
+print("=" * 40)
+print("       NUMBER GUESSING GAME PRO")
+print("=" * 40)
+
+while True:
+
+    print("\nChoose Difficulty")
+    print("1. Easy")
+    print("2. Medium")
+    print("3. Hard")
+
+    difficulty = input("Enter your choice: ").strip().lower()
+
+    if difficulty in ("1", "easy"):
+        upper_limit = 10
+        max_attempts = 5
+        multiplier = 1
+
+    elif difficulty in ("2", "medium"):
+        upper_limit = 50
+        max_attempts = 7
+        multiplier = 2
+
+    elif difficulty in ("3", "hard"):
+        upper_limit = 100
+        max_attempts = 8
+        multiplier = 3
+
+    else:
+        print("Invalid difficulty. Medium selected.")
+        upper_limit = 50
+        max_attempts = 7
+        multiplier = 2
+
+    secret_number = random.randint(1, upper_limit)
+    attempts_used = 0
+
+    print(f"\nGuess a number between 1 and {upper_limit}.")
+    print(f"You have {max_attempts} valid attempts.")
+
+    while attempts_used < max_attempts:
+
+        try:
+            guess = int(input("\nEnter your guess: "))
+
+        except ValueError:
+            print("Invalid input. Enter a whole number.")
+            continue
+
+        if guess < 1 or guess > upper_limit:
+            print(f"Enter a number between 1 and {upper_limit}.")
+            continue
+
+        attempts_used += 1
+
+        if guess == secret_number:
+
+            print("\nCongratulations! Correct Guess.")
+
+            points = (max_attempts - attempts_used + 1) * multiplier
+
+            print("Attempts Used:", attempts_used)
+            print("Score:", points)
+
+            if points > best_score:
+                best_score = points
+                print("New Best Score!")
+
+            break
+
+        elif guess < secret_number:
+            print("Hint: Try a HIGHER number.")
+
+        else:
+            print("Hint: Try a LOWER number.")
+
+        print("Attempts Remaining:", max_attempts - attempts_used)
+
+    else:
+        print("\nGame Over!")
+        print("The correct number was:", secret_number)
+
+    print("\nBest Score This Session:", best_score)
+
+    play_again = input("\nPlay Again? (yes/no): ").strip().lower()
+
+    if play_again not in ("yes", "y"):
+        break
+
+print("\nThanks for Playing!")
+print("Final Best Score:", best_score)
+print("Game Closed.")
+```
+
+### Understand the Project Architecture
+
+```text
+             START GAME
+                  |
+                  v
+          Select Difficulty
+                  |
+                  v
+          Generate Random Number
+                  |
+                  v
+          Start Guessing Loop
+                  |
+                  v
+             Read Input
+                  |
+                  v
+           Valid Input?
+           /          \
+         NO            YES
+         |              |
+      Reject       Compare Guess
+                        |
+                /       |       \
+             Lower   Correct   Higher
+               |        |         |
+             Hint     Win       Hint
+               |        |         |
+               +--------+---------+
+                        |
+                 More Attempts?
+                  /          \
+                YES           NO
+                 |             |
+              Continue       Game Over
+                              Reveal Number
+                        |
+                        v
+                  Play Again?
+                  /        \
+                YES         NO
+                 |           |
+               New Game    Exit
+```
+
+### Mentor Review — Understand Before Submitting
+
+1. Why is `while True` used for the play-again feature?
+2. Why does the inner loop have its own attempt counter?
+3. Why is `continue` used for invalid input?
+4. Why does invalid input not consume a valid guessing attempt?
+5. Why is `break` used after a correct guess?
+6. What is the purpose of `else` after the guessing loop?
+7. Why is the best score declared before the outer loop?
+8. What happens when the user enters a decimal instead of an integer?
+9. Which block handles difficulty selection?
+10. How can you improve the score system?
+
+**Extension Challenges**
+
+- Add a timer for each round.
+- Display the total number of rounds played.
+- Track total wins and losses.
+- Add a leaderboard for the current session.
+- Prevent the same difficulty from being selected incorrectly.
+- Add a hint showing whether the secret number is even or odd.
+
+---
+
+# 14. FIVE CORE PYTHON LOOP PROBLEMS
+
+Solve these problems independently. Understand the logic before writing code.
+
+## Problem 1 — Sum of Digits
+
+Accept an integer and calculate the sum of its digits.
+
+Example:
+
+```text
+Input: 1234
+Output: 10
+```
+
+**Hint:** Use `% 10` to extract a digit and `// 10` to remove the last digit.
+
+Test: `1234`, `900`, `0`, `-123`.
+
+## Problem 2 — Reverse a Number
+
+Accept an integer and reverse its digits.
+
+Example:
+
+```text
+Input: 12345
+Output: 54321
+```
+
+**Hint:** Extract the last digit and build a new number.
+
+Test: `12345`, `100`, `0`, `-123`.
+
+## Problem 3 — Palindrome Number
+
+Determine whether a number reads the same forward and backward.
+
+Example:
+
+```text
+Input: 121
+Output: Palindrome
+```
+
+```text
+Input: 123
+Output: Not Palindrome
+```
+
+**Hint:** Reverse the number and compare it with the original.
+
+Decide how your program should handle negative values.
+
+## Problem 4 — Prime Number Check
+
+Determine whether a number is prime.
+
+A prime number is greater than 1 and has exactly two positive factors: 1 and itself.
+
+Examples:
+
+```text
+Input: 7
+Output: Prime
+```
+
+```text
+Input: 9
+Output: Not Prime
+```
+
+**Hint:** Check whether any number from 2 up to the square root of the given number divides it exactly. Stop early when a factor is found.
+
+Test: `1`, `2`, `7`, `9`, `25`, `29`.
+
+## Problem 5 — FizzBuzz
+
+Print numbers from 1 to N.
+
+Rules:
+
+- Multiples of 3 → `Fizz`
+- Multiples of 5 → `Buzz`
+- Multiples of both 3 and 5 → `FizzBuzz`
+- Otherwise → Print the number.
+
+Example:
+
+```text
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+```
+
+**Hint:** Check the multiple of both 3 and 5 before checking the individual conditions.
+
+---
+
+# 15. PATTERN CHALLENGES — HOMEWORK
+
+Complete the following patterns without copying ready-made solutions.
+
+### Challenge A — Right Triangle
+
+```text
+*
+* *
+* * *
+* * * *
+* * * * *
+```
+
+### Challenge B — Pyramid
+
+```text
+    *
+   * *
+  * * *
+ * * * *
+* * * * *
+```
+
+### Challenge C — Number Triangle
+
+```text
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+```
+
+### Additional Pattern Challenges
+
+4. Reverse right triangle.
+5. Inverted pyramid.
+6. Number repetition triangle.
+7. Floyd's triangle.
+8. Diamond pattern.
+
+For every pattern:
+
+- Identify the number of rows.
+- Understand the spaces in each row.
+- Understand the number of items in each row.
+- Identify the relationship between row and column.
+- Write the outer loop first.
+- Add the inner loop only after understanding the requirement.
+
+---
+
+# 16. WEEK-2 ASSIGNMENT — REVISION & CONTINUITY
+
+Complete and review the earlier assignment work.
+
+### Previous Practical Assignments
+
+1. ATM Simulator.
+2. Electricity Bill Calculator.
+3. Number Guessing Game.
+4. Fifteen previously assigned Python logic challenges.
+
+### What to Improve Using Today's Lesson
+
+- Use loops for repeated ATM menu operations.
+- Validate user input using appropriate conditions.
+- Keep the ATM running until Exit is selected.
+- Add repeated bill calculations where required.
+- Improve the number guessing game with limited attempts.
+- Handle incorrect inputs without crashing.
+- Test all possible execution paths.
+
+Do not just submit the old code. Refactor it using the concepts learned in this lesson.
+
+---
+
+# 17. QUICK-FIRE MENTOR QUIZ
+
+Predict the output before running the code.
+
+### Question 1
+
+```python
+for i in range(1, 5):
+    print(i)
+```
+
+How many iterations will execute?
+
+### Question 2
+
+```python
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)
+```
+
+Which number is skipped?
+
+### Question 3
+
+```python
+for i in range(1, 6):
+    if i == 4:
+        break
+    print(i)
+else:
+    print("Completed")
+```
+
+Will `Completed` print?
+
+### Question 4
+
+```python
+number = 1
+
+while number < 4:
+    print(number)
+    number += 1
+```
+
+What is the last value printed?
+
+### Question 5
+
+```python
+for i in range(1, 4):
+    for j in range(1, 3):
+        print(i, j)
+```
+
+How many total print operations occur?
+
+### Question 6 — Debugging
+
+```python
+count = 1
+
+while count <= 5:
+    print(count)
+```
+
+Identify the bug and explain why the loop does not terminate.
+
+### Question 7 — Logic Challenge
+
+What is the difference between `break` and `continue`?
+
+### Question 8 — Product Thinking
+
+An application must process 1,000 records but skip invalid records.
+
+Which loop control statement could help skip the current invalid record?
+
+---
+
+# 18. SUBMISSION & GITHUB STANDARDS
+
+Create or update your practice repository.
+
+Suggested folder structure:
+
+```text
+Loops-and-Debugging/
+│
+├── 01_for_loop.py
+├── 02_range_practice.py
+├── 03_while_loop.py
+├── 04_sentinel_loop.py
+├── 05_break_continue.py
+├── 06_loop_else.py
+├── 07_nested_loops.py
+│
+├── Patterns/
+│   ├── right_triangle.py
+│   ├── pyramid.py
+│   ├── number_triangle.py
+│   └── additional_patterns.py
+│
+├── Projects/
+│   └── number_guessing_game_pro.py
+│
+├── Problems/
+│   ├── sum_of_digits.py
+│   ├── reverse_number.py
+│   ├── palindrome_number.py
+│   ├── prime_check.py
+│   └── fizzbuzz.py
+│
+└── README.md
+```
+
+### Submission Checklist
+
+- [ ] All examples executed successfully.
+- [ ] All five programming problems attempted.
+- [ ] Three required patterns completed.
+- [ ] Number Guessing Game PRO implemented.
+- [ ] Invalid input handled.
+- [ ] Boundary cases tested.
+- [ ] No accidental infinite loops.
+- [ ] GitHub repository updated.
+- [ ] README includes explanations and sample outputs.
+
+Every Python file must have readable variable names and meaningful comments.
+
+**Do not upload only screenshots. Submit the actual `.py` files.**
+
+---
+
+# 19. INTERNSHIP PREPARATION — BUILD, NOT JUST PRACTICE
+
+Your goal as a 2027 graduate is not to collect Python syntax examples. Your goal is to demonstrate that you can build small working features and explain how they work.
+
+### Features Worth Adding to Your GitHub Portfolio
+
+| Feature | Concepts demonstrated |
+|---|---|
+| ATM Menu System | While loops, validation, break |
+| Order Processing Simulator | For loops, lists, conditions |
+| OTP Attempt Controller | While loops, counters |
+| Expense Collection Tool | Sentinel values, input validation |
+| Number Guessing Game PRO | Loops, random values, game logic |
+| Pattern Generator | Nested loops |
+| Record Validation Tool | Continue, conditions, iteration |
+
+### Weekly Execution Standard
+
+1. Complete the lesson problems.
+2. Build one small feature without copying a solution.
+3. Push clean GitHub commits.
+4. Document the logic in your README.
+5. Test normal, boundary and invalid cases.
+6. Be able to explain every important line of code.
+
+A GitHub repository filled with copied programs is not proof of engineering ability.
+
+A small working project that you can explain, test and improve is much stronger evidence.
+
+---
+
+# 20. FINAL MENTOR MESSAGE
+
+> I do not want you to memorize `for` and `while`.
+>
+> I want you to understand when repetition is necessary, how many times it should happen, what controls its termination, and what could go wrong.
+
+Before writing a loop, ask yourself:
+
+1. What needs to be repeated?
+2. Should I use `for` or `while`?
+3. What is the starting point?
+4. What is the stopping condition?
+5. Does every iteration make progress?
+6. Do I need `break` or `continue`?
+7. What happens when the input is invalid?
+8. Have I tested the first and last iterations?
+
+**Your job is not to make code run once. Your job is to make it run correctly under different conditions.**
+
+---
+
+**ALGONEX IT Solutions**  
+**ALGONEX SPARK TRAINING 2027**
+
+*Learn – Build – Get Hired*
+
+**Week 3 | Day 2 — Loops & Debugging**
+
+[Open the interactive Conditional Statements & Boolean Logic whiteboard](https://www.tldraw.com/f/uo63zQRBevBfaSKQmDAED)
+
