@@ -603,43 +603,32 @@ TypeError: unsupported operand type(s)
 **Developer rule:** Do not randomly edit code until the error disappears. Understand the cause, fix the cause, and test again.
 
 # 12. OFF-BY-ONE ERRORS — A CRITICAL DEBUGGING CONCEPT
-
 An off-by-one error occurs when a loop executes one more or one fewer time than intended.
 
 ### Incorrect Example
-
-```python
 for i in range(1, 5):
     print(i)
-```
 
 A student expecting 1 to 5 will miss the final value.
 
 ### Correct Example
-
-```python
 for i in range(1, 6):
     print(i)
-```
 
 ### Test Your Understanding
 
-| Requirement | Correct range |
-|---|---|
-| Print 1 to 10 | `range(1, 11)` |
-| Print 0 to 9 | `range(10)` |
-| Print 5 to 15 | `range(5, 16)` |
-| Print 10 to 1 | `range(10, 0, -1)` |
+ Requirement | Correct range |
+ Print 1 to 10 | `range(1, 11)` |
+ Print 0 to 9 | `range(10)` |
+ Print 5 to 15 | `range(5, 16)` |
+ Print 10 to 1 | `range(10, 0, -1)` |
 
 Before running a loop, write down:
-
 - Starting value.
 - Stopping condition.
 - Whether the stop value is included.
 - Step size.
 - Expected number of iterations.
-
----
 
 # 13. MAJOR PRACTICAL PROJECT
 # NUMBER GUESSING GAME PRO
@@ -648,44 +637,34 @@ Before running a loop, write down:
 **Core Concepts:** `while`, `for`, `if-elif-else`, `break`, `continue`, `loop-else`, input validation and random numbers.
 
 ## Business / Product Requirement
-
 Build an interactive number guessing game where the computer generates a secret number and the player must identify it within a limited number of attempts.
 
 ### Functional Requirements
-
-| Feature | Expected Behaviour |
-|---|---|
-| Random number | Generate a secret number |
-| Difficulty levels | Easy, Medium and Hard |
-| Limited attempts | Restrict guesses based on difficulty |
-| Higher / Lower hints | Guide the player after an incorrect guess |
-| Input validation | Reject invalid and out-of-range guesses |
-| Win condition | Display success when the number is correct |
-| Lose condition | Reveal the secret number when attempts expire |
-| Play again | Allow the user to start another round |
-| Best score | Track the best score during the current session |
+ Feature | Expected Behaviour 
+ Random number | Generate a secret number 
+ Difficulty levels | Easy, Medium and Hard 
+ Limited attempts | Restrict guesses based on difficulty 
+ Higher / Lower hints | Guide the player after an incorrect guess 
+ Input validation | Reject invalid and out-of-range guesses 
+ Win condition | Display success when the number is correct 
+ Lose condition | Reveal the secret number when attempts expire 
+ Play again | Allow the user to start another round 
+ Best score | Track the best score during the current session 
 
 ### Difficulty Configuration
-
-| Level | Number Range | Maximum Attempts | Multiplier |
-|---|---:|---:|---:|
-| Easy | 1–10 | 5 | 1 |
-| Medium | 1–50 | 7 | 2 |
-| Hard | 1–100 | 8 | 3 |
+ Level | Number Range | Maximum Attempts | Multiplier 
+ Easy | 1–10 | 5 | 1 
+ Medium | 1–50 | 7 | 2 
+ Hard | 1–100 | 8 | 3 
 
 ### Complete Reference Implementation
-
-```python
 import random
-
 best_score = 0
-
 print("=" * 40)
 print("       NUMBER GUESSING GAME PRO")
 print("=" * 40)
 
 while True:
-
     print("\nChoose Difficulty")
     print("1. Easy")
     print("2. Medium")
@@ -707,7 +686,6 @@ while True:
         upper_limit = 100
         max_attempts = 8
         multiplier = 3
-
     else:
         print("Invalid difficulty. Medium selected.")
         upper_limit = 50
@@ -716,94 +694,70 @@ while True:
 
     secret_number = random.randint(1, upper_limit)
     attempts_used = 0
-
     print(f"\nGuess a number between 1 and {upper_limit}.")
     print(f"You have {max_attempts} valid attempts.")
 
     while attempts_used < max_attempts:
-
         try:
             guess = int(input("\nEnter your guess: "))
-
         except ValueError:
             print("Invalid input. Enter a whole number.")
             continue
-
         if guess < 1 or guess > upper_limit:
             print(f"Enter a number between 1 and {upper_limit}.")
             continue
 
         attempts_used += 1
-
         if guess == secret_number:
-
             print("\nCongratulations! Correct Guess.")
 
             points = (max_attempts - attempts_used + 1) * multiplier
 
             print("Attempts Used:", attempts_used)
             print("Score:", points)
-
             if points > best_score:
                 best_score = points
                 print("New Best Score!")
-
             break
 
         elif guess < secret_number:
             print("Hint: Try a HIGHER number.")
-
         else:
             print("Hint: Try a LOWER number.")
 
         print("Attempts Remaining:", max_attempts - attempts_used)
-
     else:
         print("\nGame Over!")
         print("The correct number was:", secret_number)
-
     print("\nBest Score This Session:", best_score)
-
     play_again = input("\nPlay Again? (yes/no): ").strip().lower()
-
     if play_again not in ("yes", "y"):
         break
 
 print("\nThanks for Playing!")
 print("Final Best Score:", best_score)
 print("Game Closed.")
-```
 
 ### Understand the Project Architecture
-
-```text
              START GAME
                   |
-                  v
           Select Difficulty
                   |
-                  v
           Generate Random Number
                   |
-                  v
           Start Guessing Loop
                   |
-                  v
              Read Input
                   |
-                  v
            Valid Input?
            /          \
          NO            YES
          |              |
       Reject       Compare Guess
-                        |
                 /       |       \
              Lower   Correct   Higher
                |        |         |
              Hint     Win       Hint
-               |        |         |
-               +--------+---------+
                         |
                  More Attempts?
                   /          \
@@ -812,16 +766,13 @@ print("Game Closed.")
               Continue       Game Over
                               Reveal Number
                         |
-                        v
                   Play Again?
                   /        \
                 YES         NO
                  |           |
                New Game    Exit
-```
 
 ### Mentor Review — Understand Before Submitting
-
 1. Why is `while True` used for the play-again feature?
 2. Why does the inner loop have its own attempt counter?
 3. Why is `continue` used for invalid input?
@@ -834,7 +785,6 @@ print("Game Closed.")
 10. How can you improve the score system?
 
 **Extension Challenges**
-
 - Add a timer for each round.
 - Display the total number of rounds played.
 - Track total wins and losses.
@@ -845,95 +795,62 @@ print("Game Closed.")
 ---
 
 # 14. FIVE CORE PYTHON LOOP PROBLEMS
-
 Solve these problems independently. Understand the logic before writing code.
 
 ## Problem 1 — Sum of Digits
-
 Accept an integer and calculate the sum of its digits.
 
 Example:
-
-```text
 Input: 1234
 Output: 10
-```
-
 **Hint:** Use `% 10` to extract a digit and `// 10` to remove the last digit.
-
 Test: `1234`, `900`, `0`, `-123`.
 
 ## Problem 2 — Reverse a Number
-
 Accept an integer and reverse its digits.
 
 Example:
-
-```text
 Input: 12345
 Output: 54321
-```
 
 **Hint:** Extract the last digit and build a new number.
-
 Test: `12345`, `100`, `0`, `-123`.
 
 ## Problem 3 — Palindrome Number
-
 Determine whether a number reads the same forward and backward.
-
 Example:
-
-```text
 Input: 121
 Output: Palindrome
-```
 
-```text
 Input: 123
 Output: Not Palindrome
-```
-
 **Hint:** Reverse the number and compare it with the original.
-
 Decide how your program should handle negative values.
 
 ## Problem 4 — Prime Number Check
-
 Determine whether a number is prime.
-
 A prime number is greater than 1 and has exactly two positive factors: 1 and itself.
 
 Examples:
-
-```text
 Input: 7
 Output: Prime
-```
 
-```text
 Input: 9
 Output: Not Prime
-```
 
 **Hint:** Check whether any number from 2 up to the square root of the given number divides it exactly. Stop early when a factor is found.
-
 Test: `1`, `2`, `7`, `9`, `25`, `29`.
 
 ## Problem 5 — FizzBuzz
-
 Print numbers from 1 to N.
 
 Rules:
-
 - Multiples of 3 → `Fizz`
 - Multiples of 5 → `Buzz`
 - Multiples of both 3 and 5 → `FizzBuzz`
 - Otherwise → Print the number.
 
 Example:
-
-```text
 1
 2
 Fizz
@@ -949,29 +866,20 @@ Fizz
 13
 14
 FizzBuzz
-```
 
 **Hint:** Check the multiple of both 3 and 5 before checking the individual conditions.
 
----
-
 # 15. PATTERN CHALLENGES — HOMEWORK
-
 Complete the following patterns without copying ready-made solutions.
 
 ### Challenge A — Right Triangle
-
-```text
 *
 * *
 * * *
 * * * *
 * * * * *
-```
 
 ### Challenge B — Pyramid
-
-```text
     *
    * *
   * * *
@@ -980,8 +888,6 @@ Complete the following patterns without copying ready-made solutions.
 ```
 
 ### Challenge C — Number Triangle
-
-```text
 1
 1 2
 1 2 3
@@ -990,7 +896,6 @@ Complete the following patterns without copying ready-made solutions.
 ```
 
 ### Additional Pattern Challenges
-
 4. Reverse right triangle.
 5. Inverted pyramid.
 6. Number repetition triangle.
@@ -998,7 +903,6 @@ Complete the following patterns without copying ready-made solutions.
 8. Diamond pattern.
 
 For every pattern:
-
 - Identify the number of rows.
 - Understand the spaces in each row.
 - Understand the number of items in each row.
@@ -1006,21 +910,16 @@ For every pattern:
 - Write the outer loop first.
 - Add the inner loop only after understanding the requirement.
 
----
-
 # 16. WEEK-2 ASSIGNMENT — REVISION & CONTINUITY
-
 Complete and review the earlier assignment work.
 
-### Previous Practical Assignments
-
-1. ATM Simulator.
-2. Electricity Bill Calculator.
-3. Number Guessing Game.
-4. Fifteen previously assigned Python logic challenges.
+## Previous Practical Assignments
+1. ATM Simulator
+2. Electricity Bill Calculator
+3. Number Guessing Game
+4. Fifteen previously assigned Python logic challenges
 
 ### What to Improve Using Today's Lesson
-
 - Use loops for repeated ATM menu operations.
 - Validate user input using appropriate conditions.
 - Keep the ATM running until Exit is selected.
@@ -1031,106 +930,63 @@ Complete and review the earlier assignment work.
 
 Do not just submit the old code. Refactor it using the concepts learned in this lesson.
 
----
-
 # 17. QUICK-FIRE MENTOR QUIZ
-
 Predict the output before running the code.
 
 ### Question 1
-
-```python
 for i in range(1, 5):
     print(i)
-```
-
 How many iterations will execute?
 
 ### Question 2
-
-```python
 for i in range(5):
     if i == 2:
         continue
     print(i)
-```
-
 Which number is skipped?
 
 ### Question 3
-
-```python
 for i in range(1, 6):
     if i == 4:
         break
     print(i)
 else:
     print("Completed")
-```
-
-Will `Completed` print?
+# Will `Completed` print?
 
 ### Question 4
-
-```python
 number = 1
-
 while number < 4:
     print(number)
     number += 1
-```
 
-What is the last value printed?
+# What is the last value printed?
 
 ### Question 5
-
-```python
 for i in range(1, 4):
     for j in range(1, 3):
         print(i, j)
-```
-
 How many total print operations occur?
 
 ### Question 6 — Debugging
-
-```python
 count = 1
-
 while count <= 5:
     print(count)
-```
 
 Identify the bug and explain why the loop does not terminate.
 
 ### Question 7 — Logic Challenge
-
 What is the difference between `break` and `continue`?
 
 ### Question 8 — Product Thinking
-
 An application must process 1,000 records but skip invalid records.
-
 Which loop control statement could help skip the current invalid record?
 
----
-
 # 18. SUBMISSION & GITHUB STANDARDS
-
 Create or update your practice repository.
-
 Suggested folder structure:
 
-```text
 Loops-and-Debugging/
-│
-├── 01_for_loop.py
-├── 02_range_practice.py
-├── 03_while_loop.py
-├── 04_sentinel_loop.py
-├── 05_break_continue.py
-├── 06_loop_else.py
-├── 07_nested_loops.py
 │
 ├── Patterns/
 │   ├── right_triangle.py
@@ -1149,10 +1005,8 @@ Loops-and-Debugging/
 │   └── fizzbuzz.py
 │
 └── README.md
-```
 
 ### Submission Checklist
-
 - [ ] All examples executed successfully.
 - [ ] All five programming problems attempted.
 - [ ] Three required patterns completed.
@@ -1164,29 +1018,22 @@ Loops-and-Debugging/
 - [ ] README includes explanations and sample outputs.
 
 Every Python file must have readable variable names and meaningful comments.
-
 **Do not upload only screenshots. Submit the actual `.py` files.**
 
----
-
 # 19. INTERNSHIP PREPARATION — BUILD, NOT JUST PRACTICE
-
 Your goal as a 2027 graduate is not to collect Python syntax examples. Your goal is to demonstrate that you can build small working features and explain how they work.
 
 ### Features Worth Adding to Your GitHub Portfolio
-
-| Feature | Concepts demonstrated |
-|---|---|
-| ATM Menu System | While loops, validation, break |
-| Order Processing Simulator | For loops, lists, conditions |
-| OTP Attempt Controller | While loops, counters |
-| Expense Collection Tool | Sentinel values, input validation |
-| Number Guessing Game PRO | Loops, random values, game logic |
-| Pattern Generator | Nested loops |
-| Record Validation Tool | Continue, conditions, iteration |
+ Feature | Concepts demonstrated |
+ ATM Menu System | While loops, validation, break |
+ Order Processing Simulator | For loops, lists, conditions |
+ OTP Attempt Controller | While loops, counters |
+ Expense Collection Tool | Sentinel values, input validation |
+ Number Guessing Game PRO | Loops, random values, game logic |
+ Pattern Generator | Nested loops |
+ Record Validation Tool | Continue, conditions, iteration |
 
 ### Weekly Execution Standard
-
 1. Complete the lesson problems.
 2. Build one small feature without copying a solution.
 3. Push clean GitHub commits.
@@ -1195,19 +1042,13 @@ Your goal as a 2027 graduate is not to collect Python syntax examples. Your goal
 6. Be able to explain every important line of code.
 
 A GitHub repository filled with copied programs is not proof of engineering ability.
-
 A small working project that you can explain, test and improve is much stronger evidence.
 
----
-
 # 20. FINAL MENTOR MESSAGE
-
 > I do not want you to memorize `for` and `while`.
->
 > I want you to understand when repetition is necessary, how many times it should happen, what controls its termination, and what could go wrong.
 
 Before writing a loop, ask yourself:
-
 1. What needs to be repeated?
 2. Should I use `for` or `while`?
 3. What is the starting point?
@@ -1219,14 +1060,10 @@ Before writing a loop, ask yourself:
 
 **Your job is not to make code run once. Your job is to make it run correctly under different conditions.**
 
----
-
 **ALGONEX IT Solutions**  
 **ALGONEX SPARK TRAINING 2027**
 
 *Learn – Build – Get Hired*
-
 **Week 3 | Day 2 — Loops & Debugging**
-
 [Open the interactive Conditional Statements & Boolean Logic whiteboard](https://www.tldraw.com/f/uo63zQRBevBfaSKQmDAED)
 
