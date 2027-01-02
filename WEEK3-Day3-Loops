@@ -1018,7 +1018,6 @@ Every Python file must have readable variable names and meaningful comments.
 Your goal as a 2027 graduate is not to collect Python syntax examples. Your goal is to demonstrate that you can build small working features and explain how they work.
 
 ### Features Worth Adding to Your GitHub Portfolio
- Feature | Concepts demonstrated |
  ATM Menu System | While loops, validation, break |
  Order Processing Simulator | For loops, lists, conditions |
  OTP Attempt Controller | While loops, counters |
